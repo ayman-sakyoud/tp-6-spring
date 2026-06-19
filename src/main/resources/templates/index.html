@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des utilisateurs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<section class="main-content">
+
+    <div th:if="${#lists.isEmpty(users)}">
+        <p>Aucun utilisateur enregistré pour le moment.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(users)}">
+        <h2>Liste des membres</h2>
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Identité</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.name}"></td>
+                <td th:text="${u.email}"></td>
+                <td>
+                    <a th:href="@{/edit/{id}(id=${u.id})}">Modifier</a>
+                    |
+                    <a th:href="@{/delete/{id}(id=${u.id})}">Supprimer</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <a class="nav-button" href="/signup">Créer un profil</a>
+    </footer>
+</section>
+
+</body>
+</html>

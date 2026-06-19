@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier le profil</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<article class="edit-box">
+    <h1>Mise à jour des informations</h1>
+
+    <form th:action="@{'/update/' + ${user.id}}" th:object="${user}" method="post">
+
+        <div class="input-block">
+            <label>Nom de l'utilisateur :</label>
+            <input type="text" th:field="*{name}">
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error-msg"></div>
+        </div>
+
+        <div class="input-block">
+            <label>Courriel :</label>
+            <input type="email" th:field="*{email}">
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-msg"></div>
+        </div>
+
+        <div class="actions-group">
+            <button type="submit">Enregistrer les modifications</button>
+            <a href="/">Annuler</a>
+        </div>
+    </form>
+</article>
+
+</body>
+</html>
